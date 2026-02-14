@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Year With You 🤍</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            background: #3F0D12;
+            color: #FBE4E3;
+            overflow-x: hidden;
+            /* Prevent default manual scroll if we are controlling it, 
+               but allow if user insists? For a guided experience, usually overflow: hidden on body is used with JS scroll.
+               The user asked for "auto scroller" on the letter, and "slow slide changing". 
+               Let's keep body scrollable but hijack the buttons for the slow scroll. */
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 25px;
+            overflow: hidden;
+            /* Ensure content doesn't spill during animations */
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            white-space: pre-wrap;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 40px;
+            background: #D72638;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+            z-index: 10;
+            /* Ensure clickable */
+            position: relative;
+        }
+
+        button:hover {
+            transform: scale(1.05)
+        }
+
+        .fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1.2s ease;
+        }
+
+        .fade.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline {
+            text-align: left;
+            max-width: 500px;
+        }
+
+        .timeline div {
+            margin-bottom: 25px;
+            border-left: 2px solid #D72638;
+            padding-left: 15px;
+        }
+
+        .final {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            margin-top: 20px;
+            opacity: 0;
+            transition: 1.5s ease;
+        }
+
+        .final.show {
+            opacity: 1;
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatUp 6s linear forwards;
+            z-index: 100;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* NEW STYLES */
+        .uppercase-text {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            /* Add spacing for better readability in caps */
+            font-weight: 600;
+        }
+
+        /* Container for the scrolling letter */
+        .scrolling-letter-container {
+            max-height: 60vh;
+            /* Limit height to allow scrolling within the section */
+            overflow-y: hidden;
+            /* Hidden scrollbar for auto-scroll effect */
+            position: relative;
+            padding: 20px;
+            /* Mask to fade text at edges */
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+        }
+
+        .scrolling-content {
+            /* Will be animated via JS or CSS */
+            position: relative;
+            top: 0;
+        }
+
+        /* Text reveal animation */
+        .reveal-text span {
+            opacity: 0;
+            transform: translateY(20px);
+            display: inline-block;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-text span.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- INTRO -->
+    <section id="s1">
+        <div class="fade">
+            <h1>One Year With You 🤍</h1>
+            <p class="uppercase-text">365 days ago, we chose each other.</p>
+            <button onclick="smoothScrollToSection(1)">Relive Our Year</button>
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section style="background:#98111E;" id="s2">
+        <div class="timeline fade uppercase-text">
+            <h1>Our Story</h1>
+            <div class="reveal-text">The first conversations. When everything felt new.</div>
+            <div class="reveal-text">The late-night calls. When distance felt smaller.</div>
+            <div class="reveal-text">The comfort. When loving you became peace.</div>
+            <div class="reveal-text">The fights, the growth, the choosing each other again.</div>
+            <div class="reveal-text">The understanding we have between us. </div>
+            <button onclick="smoothScrollToSection(2)">Read My Heart</button>
+        </div>
+    </section>
+
+    <!-- YOUR LETTER -->
+    <section style="background:#D72638;" id="s3">
+        <div class="fade" style="max-width:600px; width: 100%;">
+            <h1>My Bujjikonda 🤍</h1>
+
+            <div class="scrolling-letter-container" id="letterContainer">
+                <div class="scrolling-content uppercase-text" id="letterContent">
+                    <p class="reveal-text">
+                        happy anniversary bujjikonda. Eroju tho 1 year aythadi manam kalisi undi❤️‍🩹
+                        asala ela aypoyendo ee 1year netho undadam tho abha enta bagundenno. 🩷
+                    </p>
+                    <p class="reveal-text">
+                        first of all nen epudu anukunta oka manchiga gf kavala ame naku wife ga undala ani,
+                        kani aa wife ki undalasina prathidi nelo unae nanna.
+                    </p>
+                    <p class="reveal-text">
+                        Inka eni vachina enduku vadhulukunta chepu ninnu.
+                        Epatiki nethone unta nenu ekadikiponu 🫂.
+                    </p>
+                    <p class="reveal-text">
+                        Eni godavalu eni misunderstandings machina epatiki nethone unta nenu ponu ekadiki.
+                        Enta mandi eni cheppia em anukuna nen matram nethone.
+                    </p>
+                    <p class="reveal-text">
+                        Neku chala promises chesa avi nen epaitki break cheyanu❤️‍🩹.
+                    </p>
+                    <p class="reveal-text">
+                        Ninnu ee year lo chala sarlu hurt chesa 😔
+                        ayna natho untunav nanu bharisthunav challe inkem kavala naku chepu 😭🥰.
+                    </p>
+                    <p class="reveal-text">
+                        Nvu naku oka gf laga undadam ante adi oka pedha vishyam oka manchi luck anukovala nenu.
+                        Nuvu na life lo unaptinundi chala marchipoyanu badha vishayalu.
+                    </p>
+                    <p class="reveal-text">
+                        Asala nuvu nanu eni vishyalalo nundi bhayatiki tesukoni vachinav ante
+                        daniki nenu epatiki chala thankful ga unta nenu matram neku🫂.
+                    </p>
+                    <p class="reveal-text">
+                        Ee year anta na bangaram laga chusukunta ekadiki ponu nethone unta.
+                        Nuvu kuda natho ne undu povadhu nanna.
+                    </p>
+                    <p class="reveal-text">
+                        Manchiga undam manchiga chaduvudam nanna.
+                        Edi vadhu nuvu natho undu nanna chalu ❤️‍🩹🫂.
+                    </p>
+                    <p class="reveal-text">
+                        Love you so much nanna🫂🩷❤️.
+                    </p>
+                    <p class="reveal-text">
+                        Epatiki elane kalisi eno years elane undam.
+                        Vere kathalee vadhu nuvu undu chalu nanna naku.
+                    </p>
+                    <p class="reveal-text">
+                        Chala miss ayhtuna doram unam nanna.
+                        Ayna manam online lo chala dekara unatu anipisthadi.
+                        Kani real feel undadhu.
+                    </p>
+                    <p class="reveal-text">
+                        Ayna nanna nuvu untunav endulo ayna.
+                        Nuvu undu nenu unta.
+                    </p>
+                    <p class="reveal-text">
+                        Love you so much nannalu🫂🩷
+                    </p>
+                </div>
+            </div>
+
+            <button onclick="smoothScrollToSection(3)">Forever?</button>
+        </div>
+    </section>
+
+    <!-- FINAL -->
+    <section style="background:#FBE4E3;color:#3F0D12;" id="s4">
+        <div class="fade">
+            <h1>Our Forever 🤍</h1>
+            <p class="uppercase-text">This is only our first year. Imagine the rest of our lives.</p>
+            <button onclick="finalReveal()">Always.</button>
+
+            <div class="final uppercase-text" id="finalText">
+                I love you forever, nanna 🤍
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const music = document.getElementById("music");
+
+        // Prepare text for animation (split into spans)
+        document.querySelectorAll('.reveal-text').forEach(el => {
+            // Check if it's already processed to avoid duplication if run multiple times (though here it's static)
+            // Ideally we just toggle class, but for word-by-word we can split:
+            // Let's keep it simple: Fade in lines/paragraphs on scroll.
+            // If we want detailed char animation:
+            // el.innerHTML = el.textContent.split(' ').map(word => `<span>${word}</span>`).join(' ');
+        });
+
+        // Intersection Observer for general fades
+        const faders = document.querySelectorAll('.fade');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+
+                    // Trigger letter auto-scroll if this is the letter section
+                    if (entry.target.closest('#s3')) {
+                        startLetterScroll();
+                    }
+                }
+            })
+        }, { threshold: 0.3 });
+        faders.forEach(f => observer.observe(f));
+
+        // Intersection Observer for Reveal Text (staggered)
+        const textRevealer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Add class to children if we split them
+                    Array.from(entry.target.children).forEach((child, idx) => {
+                        setTimeout(() => child.classList.add('visible'), idx * 50);
+                    });
+                }
+            })
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal-text').forEach(el => textRevealer.observe(el));
+
+
+        // Custom Smooth Scroll (Slow)
+        function smoothScrollToSection(index) {
+            const targetY = window.innerHeight * index;
+            const startY = window.scrollY;
+            const distance = targetY - startY;
+            const duration = 2000; // 2 seconds (slower)
+            let startTime = null;
+
+            function animation(currentTime) {
+                if (startTime === null) startTime = currentTime;
+                const timeElapsed = currentTime - startTime;
+                const run = ease(timeElapsed, startY, distance, duration);
+
+                window.scrollTo(0, run);
+
+                if (timeElapsed < duration) requestAnimationFrame(animation);
+            }
+
+            // Ease function (easeInOutQuad)
+            function ease(t, b, c, d) {
+                t /= d / 2;
+                if (t < 1) return c / 2 * t * t + b;
+                t--;
+                return -c / 2 * (t * (t - 2) - 1) + b;
+            }
+
+            requestAnimationFrame(animation);
+
+            // Play music if not playing
+            if (music.paused) {
+                music.volume = 0.5;
+                music.play().catch(() => { });
+            }
+        }
+
+
+        // Letter Auto-Scroller
+        let scrollInterval;
+        function startLetterScroll() {
+            const container = document.getElementById('letterContainer');
+            const content = document.getElementById('letterContent');
+
+            // Reset position
+            content.style.transform = `translateY(0px)`;
+
+            if (scrollInterval) clearInterval(scrollInterval);
+
+            let pos = 0;
+            // Provide a small delay before scrolling starts so user can settle
+            setTimeout(() => {
+                scrollInterval = setInterval(() => {
+                    // Stop if we've reached the bottom
+                    if (Math.abs(pos) >= content.scrollHeight - container.clientHeight) {
+                        // Optional: Reset or stop? Let's stop.
+                        clearInterval(scrollInterval);
+                        return;
+                    }
+
+                    pos -= 1.5; // Adjust speed here (pixels per tick)
+                    content.style.transform = `translateY(${pos}px)`;
+                }, 20); // Update frequency
+            }, 1000);
+        }
+
+        // Final Reveal
+        function finalReveal() {
+            document.getElementById("finalText").classList.add("show");
+
+            // Create hearts for 10 seconds
+            const heartInterval = setInterval(() => {
+                const h = document.createElement("div");
+                h.className = "heart";
+                h.innerHTML = "🤍";
+                h.style.left = Math.random() * 100 + "vw";
+                // Randomize size
+                h.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                document.body.appendChild(h);
+
+                setTimeout(() => h.remove(), 6000);
+            }, 300);
+
+            setTimeout(() => {
+                clearInterval(heartInterval);
+            }, 10000);
+        }
+    </script>
+
+</body>
+
+</html>
